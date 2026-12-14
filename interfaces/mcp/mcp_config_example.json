@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "goslideedit": {
+      "command": "C:\\path\\to\\GoSLIDEEDIT.exe",
+      "args": ["mcp"]
+    }
+  }
+}
