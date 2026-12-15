@@ -1,77 +1,86 @@
-# GoSLIDEEDIT — 100% 離線單檔現代簡報編輯器（內建 CLI 與 MCP）
+# GoSLIDEEDIT — Offline Single-File Presentation Editor with Built-In CLI and MCP
 
-> **語言導覽 / Language**：[繁體中文介紹](#一核心特色與下載) | [English Overview](#english-overview) | [快速上手指南 (中文)](./QUICK_START.zh-TW.md) | [Quick Start (EN)](./QUICK_START.en.md) | [AI 自動化與內建 MCP (AI Interface)](./interfaces/AI_INTERFACE.md) | [授權條款 (Apache-2.0)](./LICENSE)
+> **Language & Guides**: [繁體中文版](./README.zh-TW.md) | [Quick Start Guide](./QUICK_START.en.md) | [AI Interface Specification](./interfaces/AI_INTERFACE.md) | [Apache License 2.0](./LICENSE)
 
-**GoSLIDEEDIT**（`v2.1.0`，Apache License 2.0）是 **GoXEDIT** 離線生產力工具家族的單檔現代簡報編輯器：免安裝 Office、免裝 Python、100% 離線不連網，不含 VBA 與巨集。單一執行檔內建本機無頭命令列（Headless CLI）與零依賴 `stdio` AI 溝通介面（`GoSLIDEEDIT.exe mcp`，6 個工具），預設把關 **Microsoft PowerPoint 與 Google Slides 雙平台交集相容**（亦提供選用 `--profile mainstream` 結構檢查），讓個人、企業團隊與外部 AI 代理都能安全製作與批次更新 `.pptx` 簡報。
+**GoSLIDEEDIT** (`v2.1.0`) is a single-file Windows presentation editor from the **GoXEDIT** offline toolkit. Run it without Microsoft Office, Python, macros, or an internet connection. The same executable includes a desktop editor, a headless command-line interface (CLI), and a built-in Model Context Protocol (MCP) server for AI agents.
 
----
-
-## 一、 核心特色與下載
-
-### 直接下載執行檔（Windows 10 / 11）
-* 前往本倉庫 **[Releases 頁面](https://github.com/Lung2478/GoSLIDEEDIT/releases/latest)** 下載最新版 **`GoSLIDEEDIT.exe`**（免安裝單一執行檔，雙擊即用）。
-* 發行包隨附 `QuickStart_GoSLIDEEDIT.pptx`（11 頁互動練習簡報）、`QUICK_START.zh-TW.md`、`QUICK_START.en.md`、`LICENSE`、`NOTICE`、`THIRD_PARTY_NOTICES.txt`、`interfaces/`（AI 規格書、Skill、MCP 設定與範例腳本）與 `SHA256SUMS.txt` 校驗檔。
-* 驗證檔案完整性（PowerShell）：
-  ```powershell
-  Get-FileHash .\GoSLIDEEDIT.exe -Algorithm SHA256
-  ```
-
-### 核心亮點
-1. **Microsoft PowerPoint 與 Google Slides 雙平台交集相容**：
-   * **15 款安全字型白名單與中英字體分開設定**：12 款跨平台西文字型 + 3 款標準繁中字型，寫入時同步綁定 `<a:latin>`、`<a:ea>`、`<a:cs>` 三軌 XML 字型標籤，換台電腦或上傳雲端不跑版。
-   * **4 種安全投影片轉場 + 8 種基礎物件動畫**：開啟外部 `.pptx` 遇到單邊獨佔特效自動降級正規化，並提供相容性診斷與一鍵修復。
-   * **2x 離線視覺快照與重製助手**：匯入外部 SmartArt、原生 Excel 圖表或複雜群組物件時自動保留 2x 高解析 `.png` 快照，並提取文字供重製為可編輯元素。
-2. **11 類原生群組向量 (`<p:grpSp>`) 商務圖表與季度甘特圖／時間軸**：
-   * 內建 **11 類商務圖表**（直條、橫條、堆疊直條、堆疊橫條、100% 堆疊、折線、面積、圓餅、環圈、散佈、雙軸組合圖）與 **季度里程碑時間軸／甘特圖產生器**（支援甘特圖、里程碑時間軸、箭頭藍圖三版型，並與 Markdown / CSV / Mermaid `gantt` 雙向互通）。
-   * 編譯為雙平台零偏移之 `<p:grpSp>` 向量幾何形狀並內嵌無損資料，可直接點擊微調或一鍵解散群組。
-3. **專業簡報編輯與交付體驗**：
-   * 支援 **手繪多邊形 (`<a:custGeom>`)**、**8 點磁吸直線／曲線連接線**、**公版母片與外部 `.pptx` 母片匯入**、**全簡報尋找取代 (`Ctrl+F` / `Ctrl+H`)**、**帶隨機認證暗號（`authToken`）的多頁籤單視窗通訊**與 **跨頁浮水印列印／PDF 匯出 (`Ctrl+P`)**。
-4. **AI-Ready 單檔內建 MCP 與無頭 CLI（雙重防覆寫保護）**：
-   * **內建 MCP (`GoSLIDEEDIT.exe mcp`)**：免裝 Python，直接於 Antigravity / Claude Desktop / Cursor 掛載 **6 個工具**（`goslideedit_info`、`goslideedit_audit`、`goslideedit_check`、`goslideedit_convert`、`goslideedit_batch`、`goslideedit_bind_slots`）。
-   * **無頭原地槽位填入 (`bind-slots`)**：直接修補企業 `.pptx` 範本內的 `goxedit:text=`、`goxedit:table=`（支援 v1.1 樣式表）與 `goxedit:chart=`（300 DPI PNG 或 11 類 `<p:grpSp>` 向量圖表），完整保留企業母片與未改動投影片。
-   * **防覆寫原檔 ＋ 目標指紋鎖（`expected_sha256`）＋ 檔鎖偵測（`FILE_LOCKED`）**：禁止覆寫來源檔，更新既有目標檔必核對 SHA-256 指紋，寫入全程原子替換。
+Every presentation follows the compatibility intersection of **Microsoft PowerPoint** and **Google Slides** by default. You can also opt into structural-only checking (`--profile mainstream`) when needed.
 
 ---
 
-## 二、 給 AI 模型與自動化工作流的官方入口 (`interfaces/`)
+## Download and Verify (Windows 10 / 11)
 
-* **完整 CLI 與 MCP 技術規格書**：[`interfaces/AI_INTERFACE.md`](./interfaces/AI_INTERFACE.md)
-* **AI 代理人標準技能檔（Skill）**：[`interfaces/skills/goslideedit-operator/SKILL.md`](./interfaces/skills/goslideedit-operator/SKILL.md)
-* **零 Python 單檔 MCP 掛載設定範例**：[`interfaces/mcp/mcp_config_example.json`](./interfaces/mcp/mcp_config_example.json)
-* **安全批次重製範例腳本**：[`interfaces/examples/batch_rebuild.ps1`](./interfaces/examples/batch_rebuild.ps1) | [`interfaces/examples/batch_rebuild.py`](./interfaces/examples/batch_rebuild.py)
+1. Download **`GoSLIDEEDIT.exe`** from the [latest GitHub Release](https://github.com/Lung2478/GoSLIDEEDIT/releases/latest) and double-click to run. No installation is required.
+2. Each release bundle also includes:
+   * `QuickStart_GoSLIDEEDIT.pptx` (11-slide interactive practice deck)
+   * `QUICK_START.en.md` and `QUICK_START.zh-TW.md`
+   * `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.txt`, and `SHA256SUMS.txt`
+   * `interfaces/` (AI specifications, agent skill, MCP config, and batch scripts)
+3. Verify the executable checksum in PowerShell before running it:
 
 ```powershell
-# 1. 查詢版本、契約版號、15 款安全字型與 11 類圖表
+Get-FileHash .\GoSLIDEEDIT.exe -Algorithm SHA256
+```
+
+Compare the output against `SHA256SUMS.txt` from the same release.
+
+---
+
+## Key Capabilities
+
+### 1. Keep Layouts Consistent Across PowerPoint and Google Slides
+* **15 safe fonts with separate CJK and Latin binding**: Pick from 12 Western fonts and 3 Traditional Chinese fonts. GoSLIDEEDIT writes `<a:latin>`, `<a:ea>`, and `<a:cs>` tags together so line breaks stay fixed on other PCs and in Google Slides.
+* **4 safe transitions and 8 basic animations**: When you open an external `.pptx` file with single-vendor effects, GoSLIDEEDIT downgrades them safely and lists every change in the compatibility panel.
+* **2x visual snapshots and Remake Assistant**: External SmartArt, native Excel charts, and complex groups are kept as clean 2x PNG snapshots so nothing disappears. Select any snapshot to extract its text or rebuild it into editable elements.
+
+### 2. Build Native Vector Charts and Timelines
+* **11 business chart types**: Create vertical bar, horizontal bar, stacked bar, stacked horizontal bar, 100% stacked bar, line, area, pie, donut, scatter, and dual-axis combo charts.
+* **3-layout timeline and Gantt generator**: Switch one dataset between a swimlane Gantt chart, a milestone timeline, and a chevron roadmap, with bidirectional Markdown, CSV, and Mermaid `gantt` support.
+* **Zero-drift vector groups**: Charts and timelines compile to native OpenXML group shapes (`<p:grpSp>`) with embedded data, so they look identical across platforms and remain editable.
+
+### 3. Edit and Deliver Presentations Offline
+* Draw freeform polygons (`<a:custGeom>`) and attach straight or curved connectors to 8 magnetic anchors on any shape.
+* Import corporate Slide Masters from existing `.pptx` templates, switch among 6 theme palettes, and run deck-wide Find and Replace (`Ctrl+F` / `Ctrl+H`).
+* Open multiple `.pptx` files as tabs inside one window, secured by a 32-byte random `authToken` on local loopback IPC.
+* Add text or image watermarks and export multi-page PDF files (`Ctrl+P`) without modifying the source `.pptx` file.
+
+### 4. Automate Presentations Safely with Built-In CLI and MCP
+* **Zero-Python MCP server (`GoSLIDEEDIT.exe mcp`)**: Connect Antigravity, Claude Desktop, or Cursor directly to 6 built-in tools (`goslideedit_info`, `goslideedit_audit`, `goslideedit_check`, `goslideedit_convert`, `goslideedit_batch`, `goslideedit_bind_slots`).
+* **In-place template slot binding (`bind-slots`)**: Update named shapes (`goxedit:text=`, `goxedit:table=`, `goxedit:chart=`, `goxedit:timeline=`) directly inside corporate `.pptx` templates while keeping Slide Masters and untouched slides intact.
+* **Built-in safety guardrails**: GoSLIDEEDIT refuses to overwrite source files (`NON_OVERWRITE_VIOLATION`), checks `expected_sha256` before updating existing outputs (`CONFLICT`), detects open Office lock files (`FILE_LOCKED`), and writes atomically through unique temporary files.
+
+---
+
+## AI Automation Entry Points (`interfaces/`)
+
+* **CLI and MCP Reference**: [`interfaces/AI_INTERFACE.md`](./interfaces/AI_INTERFACE.md)
+* **AI Agent Skill**: [`interfaces/skills/goslideedit-operator/SKILL.md`](./interfaces/skills/goslideedit-operator/SKILL.md)
+* **MCP Configuration Example**: [`interfaces/mcp/mcp_config_example.json`](./interfaces/mcp/mcp_config_example.json)
+* **Safe Batch Rebuild Scripts**: [`interfaces/examples/batch_rebuild.ps1`](./interfaces/examples/batch_rebuild.ps1) | [`interfaces/examples/batch_rebuild.py`](./interfaces/examples/batch_rebuild.py)
+
+Run these commands in PowerShell to inspect, update, and verify a deck:
+
+```powershell
+# 1. Query version, contract version, 15 safe fonts, and 11 chart types
 Start-Process -FilePath .\GoSLIDEEDIT.exe -ArgumentList 'info','--json','--report','.\info.json' -Wait -PassThru
 Get-Content -Encoding UTF8 .\info.json
 
-# 2. 唯讀盤點 .pptx 相容性與命名槽位清單 (slots[])
+# 2. Audit compatibility and list named slots (slots[])
 .\GoSLIDEEDIT.exe audit .\Weekly_Template.pptx --json --report .\audit.json | Out-Null
 
-# 3. 原地填入企業簡報範本槽位（不改動企業母片與未標記頁面）
+# 3. Fill named slots in-place without rebuilding corporate Slide Masters
 .\GoSLIDEEDIT.exe bind-slots .\Weekly_Template.pptx --output .\runs\Weekly_W50.pptx --slots-json .\bindings.json --json --report .\bind.json | Out-Null
 
-# 4. 驗證輸出簡報相容性（預設 strict-intersection，可選 --profile mainstream 只查結構錯誤）
+# 4. Verify the output file (default: strict-intersection; optional: --profile mainstream)
 .\GoSLIDEEDIT.exe check .\runs\Weekly_W50.pptx --json --report .\check.json | Out-Null
 ```
 
 ---
 
-## 三、 授權條款與免責聲明 (License & Disclaimer)
+## License, Repository Scope, and Disclaimer
 
-**GoSLIDEEDIT** 釋出之單檔執行檔（`GoSLIDEEDIT.exe`）、使用手冊與官方 AI 介面套件（`interfaces/`）採用 **[Apache License 2.0](./LICENSE)** 授權，個人與企業皆可免費使用、散佈與整合至內部工作流。詳細版權與商標聲明見 [`NOTICE`](./NOTICE)，執行檔內嵌之第三方開源元件致謝見 [`THIRD_PARTY_NOTICES.txt`](./THIRD_PARTY_NOTICES.txt)。
+Distributed executables (`GoSLIDEEDIT.exe`), documentation, and `interfaces/` are licensed under the **[Apache License 2.0](./LICENSE)**. Individuals and organizations may use, distribute, and integrate them free of charge. See [`NOTICE`](./NOTICE) for copyright and trademark attribution, and [`THIRD_PARTY_NOTICES.txt`](./THIRD_PARTY_NOTICES.txt) for bundled third-party components.
 
-* **公開倉定位（零原始碼發佈與 AI 介面中心）**：本公開倉庫僅提供版本標記、使用手冊、授權與第三方聲明、`interfaces/` 介面規格與 [GitHub Releases](https://github.com/Lung2478/GoSLIDEEDIT/releases/latest) 執行檔下載，不包含應用程式原始碼。
-* **依現況提供（AS IS）**：本軟體依 Apache License 2.0 按現況提供，不附帶任何明示或默示擔保；執行批次轉換或範本槽位填入前，請先保留原始檔案備份。
-* **第三方商標聲明**：`Microsoft PowerPoint`、`Microsoft Office` 為 Microsoft Corporation 商標；`Google Slides`、`Google Workspace` 為 Google LLC 商標；GoXEDIT 與上述公司無隸屬或背書關係。
-
----
-
-## English Overview
-
-**GoSLIDEEDIT** (`v2.1.0`, Apache License 2.0) is a single-file, 100% offline OpenXML presentation editor with built-in **Headless CLI** and **6-tool `stdio` MCP Server (`GoSLIDEEDIT.exe mcp`)** — zero Office install, zero Python install, zero macros, zero cloud telemetry, built around **Microsoft PowerPoint and Google Slides mutual compatibility** with opt-in structural checking (`--profile mainstream`).
-
-* **Download Latest Portable Executable**: [GitHub Releases](https://github.com/Lung2478/GoSLIDEEDIT/releases/latest)
-* **Quick Start Manuals**: [`QUICK_START.zh-TW.md`](./QUICK_START.zh-TW.md) | [`QUICK_START.en.md`](./QUICK_START.en.md)
-* **AI Automation Interface, Skill & Built-in MCP Config**: [`interfaces/AI_INTERFACE.md`](./interfaces/AI_INTERFACE.md) | [`interfaces/skills/goslideedit-operator/SKILL.md`](./interfaces/skills/goslideedit-operator/SKILL.md) | [`interfaces/mcp/mcp_config_example.json`](./interfaces/mcp/mcp_config_example.json)
-* **License & Repository Scope**: Distributed binaries (`GoSLIDEEDIT.exe`), documentation, and `interfaces/` are licensed under [Apache License 2.0](./LICENSE) (see [`NOTICE`](./NOTICE) and [`THIRD_PARTY_NOTICES.txt`](./THIRD_PARTY_NOTICES.txt)). This public repository is a zero-source release and AI interface hub; application source code is maintained privately.
+* **Zero-source release repository**: This public repository hosts version metadata, user guides, legal notices, `interfaces/`, and [GitHub Releases](https://github.com/Lung2478/GoSLIDEEDIT/releases/latest) downloads. Application source code is maintained privately.
+* **Provided "AS IS"**: Under Apache License 2.0, GoSLIDEEDIT is provided without warranties of any kind. Back up important presentations before running automated conversions or slot updates.
+* **Trademarks**: `Microsoft PowerPoint` and `Microsoft Office` are trademarks of Microsoft Corporation. `Google Slides` and `Google Workspace` are trademarks of Google LLC. GoXEDIT is not affiliated with or endorsed by either company.

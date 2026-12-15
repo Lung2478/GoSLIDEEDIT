@@ -28,10 +28,10 @@ Use this skill whenever the user asks you to audit `.pptx` decks, check PowerPoi
 ## 3. Standard Workflows
 
 ### Workflow A: In-Place Template Slot Binding (`audit` -> `bind-slots` -> `check`)
-1. **Discover named slots**: Call `goslideedit_audit(input_path="<template.pptx>")` and inspect `items[0].slots[]` (shape names matching `goxedit:text=<id>`, `goxedit:table=<id>`, `goxedit:chart=<id>`).
+1. **Discover named slots**: Call `goslideedit_audit(input_path="<template.pptx>")` and inspect `items[0].slots[]` (shape names matching `goxedit:text=<id>`, `goxedit:table=<id>`, `goxedit:chart=<id>`, or `goxedit:timeline=<id>`).
 2. **Bind slots in-place** (preserves corporate Slide Masters and untouched slides):
    - MCP: call `goslideedit_bind_slots(input_path="<template.pptx>", output_path="<runs/out.pptx>", bindings=[...])`.
-   - Each binding specifies `slotId`, `kind` (`text` | `table` | `chart`), and payload (`text`, `transferFile` for `table-v1`/`chart-v1`, or `pngPath` for 300 DPI PNG replacement).
+   - Each binding specifies `slotId`, `kind` (`text` | `table` | `chart` | `timeline`), and payload (`text`, `transferFile` for `table-v1`/`chart-v1`/timeline JSON, `pngPath` for 300 DPI PNG replacement, or inline `table`/`chart`/`timeline` objects).
    - Optional dry-run preview: pass `dry_run=true`.
    - Default `on_missing_slot="fail"` aborts cleanly with `SLOT_NOT_FOUND` if any slot is missing.
 3. **Verify output**: Call `goslideedit_check(input_path="<runs/out.pptx>")` (default `strict-intersection`, or `profile="mainstream"` for structural/bounds errors only).
@@ -46,5 +46,5 @@ Use this skill whenever the user asks you to audit `.pptx` decks, check PowerPoi
 Always wait synchronously (`Start-Process -Wait -PassThru` or pipe to `| Out-Null`) and read `--report <path.json>` with `Get-Content -Encoding UTF8`.
 
 ## 4. Reference & License
-- Full CLI / MCP schemas and exit codes: `interfaces/AI_INTERFACE.md`.
+- Full CLI / MCP schemas and exit codes: `interfaces/AI_INTERFACE.md` (English) or `interfaces/AI_INTERFACE.zh-TW.md` (Traditional Chinese).
 - Licensed under **Apache License 2.0** (`LICENSE`, `NOTICE`).
