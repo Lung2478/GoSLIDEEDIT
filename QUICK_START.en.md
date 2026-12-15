@@ -180,3 +180,7 @@ Whenever you open an external `.pptx` file, GoSLIDEEDIT runs automatic cross-pla
   * A: Yes. When packaging into `.pptx`, GoSLIDEEDIT automatically converts `.webp` and `.svg` images offline into high-resolution `.png` files so every PowerPoint and Google Slides version displays them cleanly.
 * **Q4: How do I quickly exit any open menu, dialog, or playback mode?**
   * A: Press **`Esc`** anywhere in the app—it hierarchically exits text editing, closes open menus or modals, clears multi-selection, or returns from Slide Sorter / Slideshow to Normal editing.
+
+---
+
+> **Version & License**: `GoSLIDEEDIT v2.1.0` | Distributed binaries and documentation are licensed under the **Apache License 2.0** (see `LICENSE`, `NOTICE`, and `THIRD_PARTY_NOTICES.txt`), provided on an "AS IS" basis.

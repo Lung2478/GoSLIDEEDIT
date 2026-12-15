@@ -59,10 +59,11 @@ Get-Content -Encoding UTF8 .\info.json
 
 ## 三、 授權條款與免責聲明 (License & Disclaimer)
 
-本專案採用 **[Apache License 2.0](./LICENSE)** 授權釋出，詳細版權與商標聲明見 [`NOTICE`](./NOTICE)，內嵌之第三方開源元件致謝清單見 [`THIRD_PARTY_NOTICES.txt`](./THIRD_PARTY_NOTICES.txt)。
+**GoSLIDEEDIT** 釋出之單檔執行檔（`GoSLIDEEDIT.exe`）、使用手冊與官方 AI 介面套件（`interfaces/`）採用 **[Apache License 2.0](./LICENSE)** 授權，個人與企業皆可免費使用、散佈與整合至內部工作流。詳細版權與商標聲明見 [`NOTICE`](./NOTICE)，執行檔內嵌之第三方開源元件致謝見 [`THIRD_PARTY_NOTICES.txt`](./THIRD_PARTY_NOTICES.txt)。
 
-* 本軟體依現況（AS IS）提供，執行批次轉換或範本槽位填入前建議先自行保留原始檔案備份。
-* `Microsoft PowerPoint`、`Microsoft Office` 為 Microsoft Corporation 商標；`Google Slides`、`Google Workspace` 為 Google LLC 商標；GoXEDIT 與上述公司無隸屬或背書關係。
+* **公開倉定位（零原始碼發佈與 AI 介面中心）**：本公開倉庫僅提供版本標記、使用手冊、授權與第三方聲明、`interfaces/` 介面規格與 [GitHub Releases](https://github.com/Lung2478/GoSLIDEEDIT/releases/latest) 執行檔下載，不包含應用程式原始碼。
+* **依現況提供（AS IS）**：本軟體依 Apache License 2.0 按現況提供，不附帶任何明示或默示擔保；執行批次轉換或範本槽位填入前，請先保留原始檔案備份。
+* **第三方商標聲明**：`Microsoft PowerPoint`、`Microsoft Office` 為 Microsoft Corporation 商標；`Google Slides`、`Google Workspace` 為 Google LLC 商標；GoXEDIT 與上述公司無隸屬或背書關係。
 
 ---
 
@@ -73,4 +74,4 @@ Get-Content -Encoding UTF8 .\info.json
 * **Download Latest Portable Executable**: [GitHub Releases](https://github.com/Lung2478/GoSLIDEEDIT/releases/latest)
 * **Quick Start Manuals**: [`QUICK_START.zh-TW.md`](./QUICK_START.zh-TW.md) | [`QUICK_START.en.md`](./QUICK_START.en.md)
 * **AI Automation Interface, Skill & Built-in MCP Config**: [`interfaces/AI_INTERFACE.md`](./interfaces/AI_INTERFACE.md) | [`interfaces/skills/goslideedit-operator/SKILL.md`](./interfaces/skills/goslideedit-operator/SKILL.md) | [`interfaces/mcp/mcp_config_example.json`](./interfaces/mcp/mcp_config_example.json)
-* **License**: [Apache License 2.0](./LICENSE) | [`NOTICE`](./NOTICE) | [`THIRD_PARTY_NOTICES.txt`](./THIRD_PARTY_NOTICES.txt)
+* **License & Repository Scope**: Distributed binaries (`GoSLIDEEDIT.exe`), documentation, and `interfaces/` are licensed under [Apache License 2.0](./LICENSE) (see [`NOTICE`](./NOTICE) and [`THIRD_PARTY_NOTICES.txt`](./THIRD_PARTY_NOTICES.txt)). This public repository is a zero-source release and AI interface hub; application source code is maintained privately.
